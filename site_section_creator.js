@@ -6,7 +6,7 @@
 (function () {
   const DEFAULT_CONFIG = {
     brandName: "DROPLET ENGINE",
-    tagline: "An coded lab.",
+    tagline: "An BIG digital lab",
     pfpSrc: "PFP.svg",
     pfpAlt: "DROPLET ENGINE emblem",
     listHeading: "Game List",
@@ -22,26 +22,7 @@
         engine: "Processing",
         releaseDate: "12.12.2026",
         port: "5204",
-        downloadUrl: "",
-        sourceCode: `// CodeParty.pde - DROPLET ENGINE
-// Open in Processing and use File > Export Application to build an .exe
-
-int GAME_PORT = 5204;
-
-void setup() {
-  size(800, 480);
-  textAlign(CENTER, CENTER);
-}
-
-void draw() {
-  background(6, 24, 68);
-  fill(142, 202, 255);
-  textSize(28);
-  text("CODEPARTY", width / 2, height / 2 - 20);
-  textSize(16);
-  text("Port: " + GAME_PORT + " | Export via Processing to run .exe", width / 2, height / 2 + 18);
-}
-`
+        downloadUrl: "CodeParty.pde"
       }
     ],
     footerLinks: [
@@ -61,21 +42,17 @@ void draw() {
   }
 
   function triggerPdeDownload(game, customUrl) {
-    const targetUrl = (customUrl && customUrl.trim()) || (game.downloadUrl && game.downloadUrl.trim());
-    if (targetUrl) {
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-      return;
-    }
-    const content = game.sourceCode || `// ${game.file}\nvoid setup() { size(800, 480); }\n`;
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
+    const targetUrl =
+      (customUrl && customUrl.trim()) ||
+      (game.downloadUrl && game.downloadUrl.trim()) ||
+      game.file;
+
     const link = document.createElement("a");
-    link.href = url;
+    link.href = targetUrl;
     link.download = game.file || "CodeParty.pde";
     document.body.appendChild(link);
     link.click();
     link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function createHeaderSection(cfg) {
@@ -153,21 +130,21 @@ void draw() {
     const statusText = el(
       "p",
       "download-status",
-      `Ready to download ${game.file} for Git-friendly source distribution.`
+      `Downloads ${game.file} directly from your repository.`
     );
 
     const urlBox = el("div", "url-override-box");
     const urlLabel = el(
       "label",
       "url-label",
-      "OPTIONAL HOSTED .PDE / .ZIP URL (LEAVE BLANK TO GENERATE & DOWNLOAD .PDE LOCALLY)"
+      "OPTIONAL CUSTOM .PDE / .ZIP URL OVERRIDE (LEAVE BLANK TO USE DEFAULT FILE)"
     );
     const urlControls = el("div", "url-controls");
     const urlInput = el("input", "url-input");
     urlInput.type = "text";
-    urlInput.placeholder = "https://raw.githubusercontent.com/.../CodeParty.pde";
+    urlInput.placeholder = game.downloadUrl || "CodeParty.pde";
 
-    const applyBtn = el("button", "secondary-btn", "Use Hosted URL");
+    const applyBtn = el("button", "secondary-btn", "Download Custom URL");
     applyBtn.type = "button";
     applyBtn.addEventListener("click", () => {
       triggerPdeDownload(game, urlInput.value);
