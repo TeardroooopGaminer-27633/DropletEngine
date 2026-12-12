@@ -6,7 +6,7 @@
 (function () {
   const DEFAULT_CONFIG = {
     brandName: "DROPLET ENGINE",
-    tagline: "A chaotic lab for visual simulations, weird math, custom tools, and things breaking in unexpected ways",
+    tagline: "An coded lab.",
     pfpSrc: "PFP.svg",
     pfpAlt: "DROPLET ENGINE emblem",
     listHeading: "Game List",
@@ -137,10 +137,6 @@ void draw() {
     const badge = el("span", "meta-pill", cfg.showcaseBadge);
     topBar.append(heading, badge);
 
-    const banner = el("div", "banner-box");
-    const bannerTitle = el("div", "banner-title", "CODEPARTY");
-    banner.appendChild(bannerTitle);
-
     const projectTitle = el("h3", "project-title", "CodeParty");
     const projectDesc = el("p", "project-desc", game.description);
 
@@ -203,7 +199,6 @@ void draw() {
 
     panel.append(
       topBar,
-      banner,
       projectTitle,
       projectDesc,
       metaRow,
