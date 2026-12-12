@@ -6,7 +6,7 @@
 (function () {
   const DEFAULT_CONFIG = {
     brandName: "DROPLET ENGINE",
-    tagline: "We make fun & chaotic games >:3",
+    tagline: "A chaotic lab for visual simulations, weird math, custom tools, and things breaking in unexpected ways",
     pfpSrc: "PFP.svg",
     pfpAlt: "DROPLET ENGINE emblem",
     listHeading: "Game List",
