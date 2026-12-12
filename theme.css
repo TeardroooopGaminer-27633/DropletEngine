@@ -1,0 +1,226 @@
+/* =========================================================
+   DROPLET ENGINE - Blue / Dark Blue / Navy / Baby Blue CSS
+   ========================================================= */
+
+:root {
+  --navy: #000070;
+  --dark-blue: #061844;
+  --blue: #1549b8;
+  --mid-blue: #1f6feb;
+  --baby-blue: #8ecaff;
+  --baby-blue-soft: #cbe8ff;
+  --white: #f4f9ff;
+  --border-blue: #58a6ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--dark-blue);
+  color: var(--white);
+  font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+}
+
+/* Header with PFP.svg */
+.site-header {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--blue) 100%);
+  border-bottom: 3px solid var(--baby-blue);
+  padding: 18px 24px;
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-pfp,
+.pfp-svg {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border: 2px solid var(--baby-blue);
+  border-radius: 6px;
+  background-color: var(--navy);
+  object-fit: cover;
+}
+
+.header-title {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+  color: var(--baby-blue-soft);
+  text-shadow: 2px 2px 0 var(--navy);
+}
+
+.header-tagline {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: var(--baby-blue);
+}
+
+/* Main Two-Column Layout */
+.page-shell {
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Panels */
+.panel,
+.game-list-panel,
+.showcase-panel {
+  background-color: var(--navy);
+  border: 2px solid var(--blue);
+  box-shadow: 4px 4px 0 rgba(0, 0, 32, 0.65);
+  padding: 18px;
+}
+
+.panel-heading {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--mid-blue);
+  color: var(--baby-blue);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+/* Left Column: Game List */
+.game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.game-list a,
+.game-item {
+  display: block;
+  padding: 9px 12px;
+  background-color: var(--dark-blue);
+  border: 1px solid var(--mid-blue);
+  color: var(--baby-blue-soft);
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.game-list a:hover,
+.game-list a.active,
+.game-item:hover {
+  background-color: var(--blue);
+  border-color: var(--baby-blue);
+  color: var(--white);
+}
+
+/* Right Column: Project / CodeParty Showcase */
+.project-title {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  color: var(--baby-blue-soft);
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.meta-pill {
+  background-color: var(--dark-blue);
+  border: 1px solid var(--baby-blue);
+  color: var(--baby-blue);
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.project-desc {
+  margin: 0 0 16px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+/* Download Button */
+.download-btn {
+  display: inline-block;
+  padding: 11px 20px;
+  background-color: var(--mid-blue);
+  color: var(--white);
+  border: 2px solid var(--baby-blue);
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background-color: var(--baby-blue);
+  color: var(--navy);
+}
+
+/* Instructions Box (.pde + Processing) */
+.steps-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background-color: var(--dark-blue);
+  border-left: 4px solid var(--baby-blue);
+}
+
+.steps-box h3 {
+  margin: 0 0 8px;
+  color: var(--baby-blue);
+  font-size: 1rem;
+}
+
+.steps-box ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--baby-blue-soft);
+  line-height: 1.55;
+}
+
+.steps-box code {
+  background-color: var(--navy);
+  color: var(--baby-blue);
+  padding: 1px 5px;
+  border: 1px solid var(--blue);
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1080px;
+  margin: 28px auto 20px;
+  padding: 14px 18px;
+  border-top: 2px solid var(--blue);
+  color: var(--baby-blue);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
